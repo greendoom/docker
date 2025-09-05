@@ -1,0 +1,20 @@
+services:
+  jenkins:
+    image: jenkins/jenkins:2.526-jdk21
+    restart: always
+    container_name: jenkins
+    privileged: true
+    user: root
+    environment:
+      JENKINS_OPTS: "--sessionTimeout=1440 --sessionEviction=43200"
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: '2G'
+    ports:
+     - 8080:8080
+     - 50000:50000
+    volumes:
+     - /jenkins/jenkins_home:/var/jenkins_home
+     - /var/run/docker.sock:/var/run/docker.sock
